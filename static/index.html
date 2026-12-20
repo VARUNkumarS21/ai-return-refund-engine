@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REVERA AI // Return & Refund Intelligence Engine</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            teal: {
+              950: '#0f242a',
+              900: '#1b4550',
+              850: '#235664',
+              DEFAULT: '#2b6777', // User Palette 1
+              700: '#2b6777',
+              600: '#357b8e',
+              500: '#4092a8',
+              400: '#5ba6ba',
+              300: '#8dbfcb',
+              200: '#b7d8e2',
+              100: '#c8d8e4', // User Palette 2
+              50: '#edf4f8'
+            },
+            mist: {
+              DEFAULT: '#c8d8e4', // User Palette 2
+              400: '#b8ccdc',
+              300: '#c8d8e4',
+              200: '#dce6ef',
+              100: '#edf3f7',
+              50: '#f6f9fb'
+            },
+            sage: {
+              DEFAULT: '#52ab98', // User Palette 5
+              700: '#337a6b',
+              600: '#419281',
+              500: '#52ab98',
+              400: '#6dc0b0',
+              300: '#8dd1c4',
+              200: '#b8e5dc',
+              100: '#daf2ed',
+              50: '#f0faf8'
+            },
+            canvas: {
+              DEFAULT: '#f2f2f2', // User Palette 4
+              surface: '#ffffff', // User Palette 3
+              card: '#ffffff',
+              subtle: '#e9eef2'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --color-teal: #2b6777;
+      --color-mist: #c8d8e4;
+      --color-white: #ffffff;
+      --color-surface: #f2f2f2;
+      --color-sage: #52ab98;
+      --color-teal-dark: #1b4550;
+      --color-text-main: #183740;
+      --color-text-muted: #526b75;
+    }
+    body {
+      background-color: #f2f2f2;
+      color: #183740;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #8dbfcb;
+      border-radius: 4px;
+    }
+    /* Combined Light/Dark Hybrid Card Styles */
+    .glass-card, .content-card {
+      background: #ffffff;
+      border: 1px solid #c8d8e4;
+      box-shadow: 0 4px 20px -3px rgba(43, 103, 119, 0.08), 0 2px 6px -1px rgba(43, 103, 119, 0.04);
+    }
+    .glass-card:hover {
+      box-shadow: 0 8px 25px -4px rgba(43, 103, 119, 0.12), 0 4px 10px -2px rgba(43, 103, 119, 0.06);
+    }
+    .dark-panel {
+      background: #1b4550;
+      color: #ffffff;
+      border: 1px solid rgba(200, 216, 228, 0.2);
+    }
+    .teal-gradient {
+      background: linear-gradient(135deg, #1b4550 0%, #2b6777 55%, #357b8e 100%);
+    }
+    .sage-glow {
+      box-shadow: 0 4px 15px -2px rgba(82, 171, 152, 0.35);
+    }
+    .sage-btn {
+      background-color: #52ab98;
+      color: #ffffff;
+      transition: all 0.2s ease;
+    }
+    .sage-btn:hover {
+      background-color: #419281;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col custom-scrollbar selection:bg-teal-700 selection:text-white">
+
+  <!-- ============================================================== -->
+  <!-- TOP BAR: DARK ARCHITECTURAL SHELL WITH COLOR PALETTE -->
+  <!-- ============================================================== -->
+  <header class="teal-gradient text-white border-b border-teal-900 shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Logo & Title -->
+        <div class="flex items-center space-x-3">
+          <div class="h-10 w-10 rounded-xl bg-sage flex items-center justify-center font-bold shadow-md sage-glow">
+            <i data-lucide="shield-alert" class="w-5 h-5 text-teal-950"></i>
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="font-extrabold tracking-tight text-lg text-white">REVERA<span class="text-sage font-mono text-sm ml-1 font-bold">AI</span></span>
+              <span class="px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase bg-sage/20 text-mist-100 border border-sage/40 rounded-full">
+                Evidence Engine
+              </span>
+            </div>
+            <p class="text-[11px] text-mist-200 hidden sm:block">Hybrid Dual-Tone Return & Refund Decision System</p>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs (Combined Dark Bar with Sage Green Highlights) -->
+        <nav class="flex items-center space-x-1 sm:space-x-1.5 bg-teal-950/50 p-1 rounded-xl border border-teal-900/60 backdrop-blur">
+          <button id="nav-user-portal" onclick="switchMainTab('user-portal')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-2 transition bg-sage text-teal-950 font-bold shadow-sm">
+            <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+            <span>Customer Portal</span>
+          </button>
+          
+          <button id="nav-admin-console" onclick="switchMainTab('admin-console')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-2 transition text-mist-200 hover:text-white hover:bg-teal-850">
+            <i data-lucide="scale" class="w-3.5 h-3.5"></i>
+            <span>Investigator Console</span>
+            <span id="badge-manual-count" class="px-1.5 py-0.2 text-[10px] bg-rose-500 text-white rounded-full font-mono font-bold">1</span>
+          </button>
+
+          <button id="nav-merchant-analytics" onclick="switchMainTab('merchant-analytics')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-2 transition text-mist-200 hover:text-white hover:bg-teal-850">
+            <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
+            <span>Merchant Analytics</span>
+          </button>
+        </nav>
+
+        <!-- Right side: Notifications & Persona Switcher -->
+        <div class="flex items-center space-x-3">
+          <!-- Notification Bell -->
+          <div class="relative cursor-pointer" onclick="switchMainTab('admin-console'); filterTriageQueue('needs_review');">
+            <button class="p-2 rounded-lg bg-teal-900/80 text-mist-200 hover:text-white border border-teal-700/60 transition relative">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span id="bell-dot" class="absolute top-1 right-1 w-2.5 h-2.5 bg-rose-500 rounded-full ring-2 ring-teal-900"></span>
+            </button>
+          </div>
+
+          <!-- Quick Persona Selector -->
+          <div class="hidden md:flex items-center space-x-2 pl-2 border-l border-teal-700/60">
+            <span class="text-xs text-mist-200 font-medium">Customer:</span>
+            <select id="user-persona-select" onchange="onUserPersonaChanged(this.value)" class="bg-teal-900/90 border border-teal-700 text-xs rounded-lg px-2.5 py-1.5 text-white font-medium focus:outline-none focus:border-sage cursor-pointer">
+              <!-- Dynamically populated -->
+            </select>
+          </div>
+
+          <!-- Reset Demo Button -->
+          <button onclick="resetDemoState()" title="Reset All Demo Scenarios to Baseline" class="p-2 rounded-lg bg-teal-900/80 text-mist-200 hover:text-amber-300 hover:bg-teal-850 border border-teal-700/60 transition">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- QUICK PRESET SCENARIO BAR (Dual-Tone Teal & Mist Shell) -->
+    <div class="bg-teal-950/80 border-t border-teal-800/60 px-4 py-2">
+      <div class="max-w-7xl mx-auto flex items-center justify-between overflow-x-auto custom-scrollbar space-x-3 text-xs">
+        <div class="flex items-center space-x-2 text-mist-200 font-mono text-[11px] whitespace-nowrap">
+          <i data-lucide="play-circle" class="w-3.5 h-3.5 text-sage"></i>
+          <span>TEST SCENARIOS:</span>
+        </div>
+        <div class="flex items-center space-x-2 whitespace-nowrap">
+          <button onclick="loadScenario(1)" class="px-2.5 py-1 rounded-lg bg-sage/20 text-white hover:bg-sage/30 border border-sage/50 font-medium flex items-center space-x-1.5 transition">
+            <span class="w-2 h-2 rounded-full bg-sage"></span>
+            <span>1. FMCG: Leaked Honey Jar (Auto-Approve ₹399)</span>
+          </button>
+
+          <button onclick="loadScenario(2)" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 hover:bg-amber-500/30 border border-amber-500/50 font-medium flex items-center space-x-1.5 transition">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span>2. Electronics: 55" 4K TV Panel Crack (Manual Review ₹44,990)</span>
+          </button>
+
+          <button onclick="loadScenario(3)" class="px-2.5 py-1 rounded-lg bg-mist/20 text-mist-100 hover:bg-mist/30 border border-mist/40 font-medium flex items-center space-x-1.5 transition">
+            <span class="w-2 h-2 rounded-full bg-mist-300"></span>
+            <span>3. Clothing: Nike Shoe Sole Detached (Offer Exchange ₹4,495)</span>
+          </button>
+
+          <button onclick="loadScenario(4)" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-200 hover:bg-rose-500/30 border border-rose-500/40 font-medium flex items-center space-x-1.5 transition">
+            <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+            <span>4. Fraud Ring: Galaxy S23 Tampered Photo (93% Fraud / Reject)</span>
+          </button>
+
+          <button onclick="openCreateOrderModal()" class="px-2.5 py-1 rounded-lg bg-teal-800 text-mist-100 hover:bg-teal-700 border border-teal-600 font-medium flex items-center space-x-1.5 transition">
+            <i data-lucide="plus" class="w-3 h-3 text-sage"></i>
+            <span>+ Buy Demo Product</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================== -->
+  <!-- MAIN APP CONTAINER: LIGHT CANVAS WITH CRISP WHITE CARDS -->
+  <!-- ============================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ============================================================== -->
+    <!-- TAB 1: CUSTOMER PORTAL -->
+    <!-- ============================================================== -->
+    <section id="section-user-portal" class="space-y-6">
+      
+      <!-- Customer Banner & Current Profile Card -->
+      <div class="content-card rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center space-x-4">
+          <div class="w-12 h-12 rounded-xl teal-gradient flex items-center justify-center font-bold text-lg text-white shadow-md">
+            <span id="user-avatar-initials">AS</span>
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <h2 id="user-display-name" class="text-lg font-bold text-teal-950">Ananya Sharma</h2>
+              <span id="user-trust-badge" class="px-2.5 py-0.5 text-[11px] font-bold bg-sage/15 text-teal-850 border border-sage/40 rounded-full">
+                Verified VIP Buyer
+              </span>
+            </div>
+            <p id="user-meta-sub" class="text-xs text-slate-500 font-mono mt-0.5">LTV: ₹52,400 • 22 Orders • 1 Return • Pincode 400076 (Powai)</p>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-3">
+          <button onclick="openCreateOrderModal()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold flex items-center space-x-2 shadow-sm transition">
+            <i data-lucide="shopping-cart" class="w-4 h-4 text-mist"></i>
+            <span>Buy New Demo Item</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Orders Section Title -->
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-teal-950 tracking-tight">Your Purchased Items</h3>
+          <p class="text-xs text-slate-500">View recent Amazon & Flipkart shipments and initiate hassle-free returns</p>
+        </div>
+        <span class="text-xs text-teal-800 font-mono font-semibold" id="order-count-label">Loading orders...</span>
+      </div>
+
+      <!-- Orders Grid -->
+      <div id="orders-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Rendered dynamically -->
+      </div>
+
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- TAB 2: ADMIN INVESTIGATOR CONSOLE -->
+    <!-- ============================================================== -->
+    <section id="section-admin-console" class="hidden space-y-6">
+      
+      <!-- Top Metrics Strip (Light Cards with Deep Teal Numbers & Sage Accents) -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="content-card rounded-xl p-4 border-l-4 border-l-rose-500">
+          <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
+            <span>Needs Manual Review</span>
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-500"></i>
+          </div>
+          <p id="kpi-manual-count" class="text-2xl font-extrabold text-teal-950 mt-1">1</p>
+          <span class="text-[10px] text-rose-600 font-bold">SLA: Under 15m Target</span>
+        </div>
+
+        <div class="content-card rounded-xl p-4 border-l-4 border-l-sage">
+          <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
+            <span>Auto-Approved Claims</span>
+            <i data-lucide="zap" class="w-4 h-4 text-sage"></i>
+          </div>
+          <p id="kpi-auto-rate" class="text-2xl font-extrabold text-teal-950 mt-1">33%</p>
+          <span class="text-[10px] text-teal-700 font-bold">Instant customer refunds</span>
+        </div>
+
+        <div class="content-card rounded-xl p-4 border-l-4 border-l-teal">
+          <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
+            <span>AI-Human Agreement</span>
+            <i data-lucide="check-check" class="w-4 h-4 text-teal"></i>
+          </div>
+          <p id="kpi-ai-agreement" class="text-2xl font-extrabold text-teal-950 mt-1">94.2%</p>
+          <span class="text-[10px] text-teal-700 font-bold">Active feedback calibration</span>
+        </div>
+
+        <div class="content-card rounded-xl p-4 border-l-4 border-l-teal-600">
+          <div class="flex items-center justify-between text-xs text-slate-500 font-medium">
+            <span>Reverse Logistics Saved</span>
+            <i data-lucide="trending-down" class="w-4 h-4 text-teal-600"></i>
+          </div>
+          <p id="kpi-savings" class="text-2xl font-extrabold text-teal-950 mt-1">₹4,200</p>
+          <span class="text-[10px] text-teal-700 font-bold">Via keep-item & exchanges</span>
+        </div>
+      </div>
+
+      <!-- Triage Queue Filters & Search -->
+      <div class="content-card rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        
+        <!-- Filter Tabs -->
+        <div class="flex items-center space-x-1 overflow-x-auto custom-scrollbar text-xs">
+          <button onclick="filterTriageQueue('all')" id="filter-all" class="px-3 py-1.5 rounded-lg font-bold bg-teal text-white shadow-sm transition">
+            All Claims (<span id="count-filter-all">3</span>)
+          </button>
+          <button onclick="filterTriageQueue('needs_review')" id="filter-needs_review" class="px-3 py-1.5 rounded-lg font-bold text-slate-600 hover:text-teal hover:bg-mist-100 transition">
+            Manual Review Required (<span id="count-filter-review">2</span>)
+          </button>
+          <button onclick="filterTriageQueue('high_value')" id="filter-high_value" class="px-3 py-1.5 rounded-lg font-bold text-slate-600 hover:text-teal hover:bg-mist-100 transition">
+            High Value (≥₹15k)
+          </button>
+          <button onclick="filterTriageQueue('auto_approved')" id="filter-auto_approved" class="px-3 py-1.5 rounded-lg font-bold text-slate-600 hover:text-teal hover:bg-mist-100 transition">
+            Auto-Approved
+          </button>
+          <button onclick="filterTriageQueue('resolved')" id="filter-resolved" class="px-3 py-1.5 rounded-lg font-bold text-slate-600 hover:text-teal hover:bg-mist-100 transition">
+            Resolved
+          </button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="relative w-full md:w-64">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-3"></i>
+          <input type="text" id="triage-search-input" oninput="onTriageSearch(this.value)" placeholder="Search Case ID, customer, SKU..." class="w-full bg-slate-50 border border-mist-400 rounded-lg pl-9 pr-3 py-1.5 text-xs text-teal-950 placeholder-slate-400 focus:outline-none focus:border-teal focus:bg-white transition">
+        </div>
+
+      </div>
+
+      <!-- Triage Queue Table (Combined Dark Teal Header with Crisp White Rows) -->
+      <div class="content-card rounded-xl overflow-hidden">
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-teal text-white font-mono uppercase text-[10px] tracking-wider">
+              <tr>
+                <th class="px-4 py-3">Case ID</th>
+                <th class="px-4 py-3">Customer</th>
+                <th class="px-4 py-3">Product / SKU</th>
+                <th class="px-4 py-3">Order Value</th>
+                <th class="px-4 py-3">Risk P(Fraud)</th>
+                <th class="px-4 py-3">AI Recommendation</th>
+                <th class="px-4 py-3">Status</th>
+                <th class="px-4 py-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="triage-table-body" class="divide-y divide-slate-100">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- TAB 3: MERCHANT ANALYTICS VIEW -->
+    <!-- ============================================================== -->
+    <section id="section-merchant-analytics" class="hidden space-y-6">
+      
+      <!-- Header -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-teal-950 tracking-tight">Merchant Return Reduction & Logistics Intelligence</h2>
+          <p class="text-xs text-slate-500">Proactive return prevention, sizing calibration, and courier transit damage audits</p>
+        </div>
+        <div class="flex items-center space-x-2 text-xs font-mono text-teal-800 bg-mist-100 px-3 py-1.5 rounded-lg border border-mist">
+          <i data-lucide="calendar" class="w-3.5 h-3.5 text-teal"></i>
+          <span>Last 30 Days Telemetry</span>
+        </div>
+      </div>
+
+      <!-- Analytics Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Card 1: Top Returned SKUs (Sizing vs Defects) -->
+        <div class="content-card rounded-xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-teal-950 flex items-center space-x-2">
+              <i data-lucide="tag" class="w-4 h-4 text-teal"></i>
+              <span>High-Return SKUs</span>
+            </h3>
+            <span class="text-[10px] font-mono text-teal-700 uppercase bg-mist-100 px-2 py-0.5 rounded">Root Cause</span>
+          </div>
+          <p class="text-xs text-slate-500">Identifies merchandise causing abnormal returns to fix size charts or manufacturer packaging.</p>
+
+          <div id="analytics-sku-list" class="space-y-3">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Card 2: Worst Performing Couriers (Damage Rate) -->
+        <div class="content-card rounded-xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-teal-950 flex items-center space-x-2">
+              <i data-lucide="truck" class="w-4 h-4 text-sage"></i>
+              <span>Courier Transit Damage</span>
+            </h3>
+            <span class="text-[10px] font-mono text-teal-700 uppercase bg-mist-100 px-2 py-0.5 rounded">Logistics SLA</span>
+          </div>
+          <p class="text-xs text-slate-500">Disentangles merchant defect responsibility from third-party logistics rough handling in transit.</p>
+
+          <div id="analytics-courier-list" class="space-y-3">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Card 3: High-Abuse Pincodes & Fraud Hotspots -->
+        <div class="content-card rounded-xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-teal-950 flex items-center space-x-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-rose-500"></i>
+              <span>Abuse Hotspot Pincodes</span>
+            </h3>
+            <span class="text-[10px] font-mono text-teal-700 uppercase bg-mist-100 px-2 py-0.5 rounded">Clustering</span>
+          </div>
+          <p class="text-xs text-slate-500">Pincodes with elevated empty-box claims and syndicated device multi-accounting.</p>
+
+          <div id="analytics-pincode-list" class="space-y-3">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ============================================================== -->
+  <!-- MODAL 1: RETURN / REFUND REQUEST FORM -->
+  <!-- ============================================================== -->
+  <div id="modal-return-form" class="fixed inset-0 z-50 hidden bg-teal-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-2xl w-full border border-mist shadow-2xl overflow-hidden my-8">
+      
+      <!-- Modal Header (Deep Teal Dark Header) -->
+      <div class="px-6 py-4 teal-gradient text-white flex items-center justify-between">
+        <div class="flex items-center space-x-2.5">
+          <div class="p-2 rounded-lg bg-sage text-teal-950 shadow">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Submit Return / Refund Request</h3>
+            <p id="return-form-item-subtitle" class="text-xs text-mist-200">Select product issue and upload evidence</p>
+          </div>
+        </div>
+        <button onclick="closeReturnFormModal()" class="text-mist-200 hover:text-white p-1 rounded-lg hover:bg-teal-800 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Form Body (Clean Light Surface) -->
+      <form id="return-submit-form" onsubmit="handleReturnFormSubmit(event)" class="p-6 space-y-5">
+        <input type="hidden" id="form-order-id" name="order_id" value="">
+        <input type="hidden" id="form-user-id" name="user_id" value="">
+
+        <!-- Product Preview Strip -->
+        <div class="flex items-center space-x-3 p-3 rounded-xl bg-slate-50 border border-mist">
+          <img id="form-product-img" src="" class="w-14 h-14 rounded-lg object-cover border border-mist-400">
+          <div class="flex-1 min-w-0">
+            <h4 id="form-product-title" class="text-xs font-bold text-teal-950 truncate">Product Name</h4>
+            <p id="form-product-price" class="text-xs text-teal font-mono font-bold mt-0.5">₹399.00</p>
+            <p id="form-product-variant" class="text-[11px] text-slate-500">Variant Details</p>
+          </div>
+        </div>
+
+        <!-- Return Reason Dropdown -->
+        <div>
+          <label class="block text-xs font-bold text-teal-950 mb-1.5">Reason for Return <span class="text-rose-500">*</span></label>
+          <select id="form-reason" name="reason_category" required class="w-full bg-white border border-mist-400 text-xs text-teal-950 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-teal font-medium">
+            <option value="damaged">Damaged or Defective Item Received</option>
+            <option value="wrong_size">Wrong Size / Fit Issue</option>
+            <option value="wrong_item">Received Completely Different Item</option>
+            <option value="missing_parts">Missing Parts / Empty Box Received</option>
+            <option value="not_as_described">Item Quality Not As Described</option>
+            <option value="changed_mind">Changed Mind / No Longer Needed</option>
+          </select>
+        </div>
+
+        <!-- Description Box (Supports English, Hindi, Hinglish) -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-bold text-teal-950">Detailed Description <span class="text-rose-500">*</span></label>
+            <span class="text-[10px] text-teal font-mono font-bold">Multilingual: English, Hindi, Hinglish</span>
+          </div>
+          <textarea id="form-message" name="customer_message" rows="3" required placeholder="Describe the issue... (e.g. 'Honey jar shattered in transit' or 'Screen cracked on delivery')" class="w-full bg-white border border-mist-400 text-xs text-teal-950 rounded-xl p-3 focus:outline-none focus:border-teal"></textarea>
+          <!-- Quick example prompts -->
+          <div class="flex items-center space-x-2 mt-1.5 overflow-x-auto custom-scrollbar">
+            <span class="text-[10px] text-slate-500 whitespace-nowrap">Quick fill:</span>
+            <button type="button" onclick="setQuickMessage('honest_cable')" class="text-[10px] text-teal-850 hover:bg-mist bg-mist-100 px-2 py-0.5 rounded border border-mist whitespace-nowrap font-medium">Hinglish Damaged Defect</button>
+            <button type="button" onclick="setQuickMessage('shoes_fit')" class="text-[10px] text-teal-850 hover:bg-mist bg-mist-100 px-2 py-0.5 rounded border border-mist whitespace-nowrap font-medium">Shoe Size / Fit Issue</button>
+            <button type="button" onclick="setQuickMessage('syndicate_template')" class="text-[10px] text-rose-700 hover:bg-rose-100 bg-rose-50 px-2 py-0.5 rounded border border-rose-200 whitespace-nowrap font-medium">Fraud Ring Boilerplate</button>
+          </div>
+        </div>
+
+        <!-- Evidence Photo Uploader & Quick 1-Click Sample Buttons -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-bold text-teal-950">Evidence Photos (Max 5) <span class="text-rose-500">*</span></label>
+            <span class="text-[10px] text-slate-500">Scanned for camera EXIF & perceptual pHash</span>
+          </div>
+
+          <!-- Quick Attach Sample Defect Buttons -->
+          <div class="mb-2 p-3 rounded-xl bg-slate-50 border border-mist space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-teal-950 flex items-center space-x-1.5">
+                <i data-lucide="zap" class="w-3.5 h-3.5 text-sage"></i>
+                <span>Quick Demo: 1-Click Attach Sample Defect Photo</span>
+              </span>
+              <span class="text-[10px] text-teal font-mono font-bold">Fast-path</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <button type="button" onclick="attachSampleDefect('genuine')" class="flex-1 py-1.5 px-2.5 rounded-lg bg-sage/15 hover:bg-sage/25 text-teal-950 border border-sage/40 text-[11px] font-bold flex items-center justify-center space-x-1.5 transition">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-sage"></i>
+                <span>Real Transit Damage Photo (Legit)</span>
+              </button>
+              <button type="button" onclick="attachSampleDefect('tampered')" class="flex-1 py-1.5 px-2.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold flex items-center justify-center space-x-1.5 transition">
+                <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-rose-500"></i>
+                <span>Photoshop Tampered Photo (Fraud)</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="drop-zone" class="border-2 border-dashed border-mist-400 hover:border-teal rounded-xl p-4 text-center cursor-pointer transition bg-slate-50">
+            <input type="file" id="form-file-input" name="images" multiple accept="image/*" class="hidden" onchange="handleFileSelect(event)">
+            <input type="hidden" id="form-sample-image-url" name="sample_image_url" value="">
+            <i data-lucide="upload-cloud" class="w-7 h-7 text-teal mx-auto mb-2"></i>
+            <p class="text-xs text-teal-950 font-semibold">Or drag & drop your own defect photos (<span class="text-teal underline">browse</span>)</p>
+          </div>
+
+          <!-- Live Preview Grid -->
+          <div id="preview-container" class="grid grid-cols-4 gap-2 mt-3 hidden">
+            <!-- Dynamically populated previews -->
+          </div>
+        </div>
+
+        <!-- Preferred Resolution -->
+        <div>
+          <label class="block text-xs font-bold text-teal-950 mb-1.5">Preferred Resolution</label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex items-center space-x-2 p-2.5 rounded-xl bg-slate-50 border border-mist cursor-pointer hover:border-teal transition">
+              <input type="radio" name="preferred_resolution" value="refund" checked class="text-teal focus:ring-0">
+              <span class="text-xs text-teal-950 font-medium">Refund to Original Payment</span>
+            </label>
+            <label class="flex items-center space-x-2 p-2.5 rounded-xl bg-slate-50 border border-mist cursor-pointer hover:border-teal transition">
+              <input type="radio" name="preferred_resolution" value="exchange" class="text-teal focus:ring-0">
+              <span class="text-xs text-teal-950 font-medium">Exchange for Another Unit/Size</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Submit Button (Sage Green Gradient CTA) -->
+        <div class="pt-2">
+          <button type="submit" id="btn-submit-return" class="w-full py-3 rounded-xl bg-teal hover:bg-teal-800 text-white font-bold text-xs flex items-center justify-center space-x-2 shadow-md transition">
+            <i data-lucide="cpu" class="w-4 h-4 text-sage"></i>
+            <span>Submit Claim & Trigger AI Evidence Engine</span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL 2: RETURN STATUS TRACKER (Customer View) -->
+  <!-- ============================================================== -->
+  <div id="modal-status-tracker" class="fixed inset-0 z-50 hidden bg-teal-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full border border-mist shadow-2xl overflow-hidden">
+      
+      <div class="px-6 py-4 teal-gradient text-white flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <div class="p-2 rounded-lg bg-sage text-teal-950">
+            <i data-lucide="clock" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Live Return Status Tracker</h3>
+            <p id="tracker-case-id" class="text-xs text-mist-200 font-mono">Case #RET-4001</p>
+          </div>
+        </div>
+        <button onclick="closeStatusTrackerModal()" class="text-mist-200 hover:text-white p-1 rounded-lg hover:bg-teal-800 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-6">
+        
+        <!-- Live Step Progress Bar -->
+        <div class="relative flex items-center justify-between">
+          <div class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-slate-200 -z-0"></div>
+          <div id="tracker-bar-fill" class="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-sage -z-0 transition-all duration-500" style="width: 100%;"></div>
+
+          <!-- Step 1: Claim Submitted -->
+          <div class="flex flex-col items-center relative z-10">
+            <div class="w-8 h-8 rounded-full bg-teal text-white flex items-center justify-center text-xs font-bold ring-4 ring-white shadow">
+              <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+            <span class="text-[10px] text-slate-600 font-bold mt-1">Submitted</span>
+          </div>
+
+          <!-- Step 2: Evidence Verified -->
+          <div class="flex flex-col items-center relative z-10">
+            <div id="tracker-step2-node" class="w-8 h-8 rounded-full bg-teal text-white flex items-center justify-center text-xs font-bold ring-4 ring-white shadow">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+            </div>
+            <span class="text-[10px] text-slate-600 font-bold mt-1">AI Verified</span>
+          </div>
+
+          <!-- Step 3: Final Outcome -->
+          <div class="flex flex-col items-center relative z-10">
+            <div id="tracker-step3-node" class="w-8 h-8 rounded-full bg-sage text-white flex items-center justify-center text-xs font-bold ring-4 ring-white shadow">
+              <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+            <span id="tracker-step3-label" class="text-[10px] text-teal font-extrabold mt-1">Auto-Approved</span>
+          </div>
+        </div>
+
+        <!-- Outcome Card -->
+        <div id="tracker-outcome-card" class="p-4 rounded-xl bg-sage/15 border border-sage/40 space-y-2">
+          <div class="flex items-center space-x-2 text-teal text-sm font-extrabold">
+            <i data-lucide="check-circle" class="w-4 h-4 text-sage"></i>
+            <span id="tracker-status-title">Refund Initiated Instantly</span>
+          </div>
+          <p id="tracker-explanation-text" class="text-xs text-slate-700 leading-relaxed font-medium">
+            Your return request has been verified and approved. A refund of ₹399.00 has been credited.
+          </p>
+        </div>
+
+        <!-- Action Required Box (Shown if Proof Requested) -->
+        <div id="tracker-proof-box" class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-3 hidden">
+          <div class="flex items-center space-x-2 text-amber-800 text-xs font-bold">
+            <i data-lucide="alert-circle" class="w-4 h-4 text-amber-600"></i>
+            <span>Additional Proof Requested by Verification Specialist</span>
+          </div>
+          <p class="text-xs text-slate-600">
+            Please upload a 10-second unboxing video or a clearer photo showing the serial number on the outer package.
+          </p>
+          <div class="flex items-center space-x-2">
+            <input type="file" class="text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:bg-teal file:text-white hover:file:bg-teal-800">
+            <button onclick="alert('Additional proof uploaded! Our team will review within 2 hours.')" class="px-3 py-1.5 rounded-lg bg-teal text-white text-xs font-bold hover:bg-teal-800">Submit Proof</button>
+          </div>
+        </div>
+
+        <!-- Done Button -->
+        <button onclick="closeStatusTrackerModal()" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-teal-950 text-xs font-bold border border-mist transition">
+          Done
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL 3: CASE FILE DETAIL VIEW (Investigator Core Screen) -->
+  <!-- ============================================================== -->
+  <div id="modal-case-detail" class="fixed inset-0 z-50 hidden bg-teal-950/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-6xl w-full border border-mist shadow-2xl overflow-hidden my-4 max-h-[92vh] flex flex-col">
+      
+      <!-- Case Header (Deep Teal Header with Risk Badge) -->
+      <div class="px-6 py-3.5 teal-gradient text-white flex items-center justify-between shrink-0">
+        <div class="flex items-center space-x-3">
+          <span id="detail-case-badge" class="px-2.5 py-1 text-xs font-mono font-bold rounded-lg bg-white/20 text-white border border-white/30">
+            CASE #RET-4002
+          </span>
+          <div>
+            <h3 id="detail-case-title" class="text-sm font-bold text-white">Samsung 55" Crystal 4K UHD Smart TV</h3>
+            <p id="detail-case-meta" class="text-xs text-mist-200 font-mono">Claimed: Damaged • Order #ORD-2001 • Value: ₹44,990.00</p>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-3">
+          <div class="flex items-center space-x-1.5 px-3 py-1 rounded-lg bg-teal-950/60 border border-teal-800">
+            <span class="text-[11px] text-mist-200">P(Fraud):</span>
+            <span id="detail-risk-badge" class="font-mono font-extrabold text-xs text-amber-300">28% ELEVATED</span>
+          </div>
+
+          <button onclick="closeCaseDetailModal()" class="text-mist-200 hover:text-white p-1 rounded-lg hover:bg-teal-800 transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Case Content Scrollable Body (Light Canvas with Hybrid Panels) -->
+      <div class="p-6 space-y-6 overflow-y-auto custom-scrollbar flex-1 bg-slate-50/50">
+        
+        <!-- SECTION 1: 3-WAY SIDE-BY-SIDE IMAGE COMPARISON -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-mono uppercase tracking-wider text-teal-950 font-extrabold flex items-center space-x-1.5">
+              <i data-lucide="image" class="w-3.5 h-3.5 text-teal"></i>
+              <span>3-Way Forensic Image Verification</span>
+            </h4>
+            <span class="text-[11px] text-slate-500 font-mono">Catalog vs Delivery POD vs Customer Defect Photo</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            
+            <!-- 1. Official Catalog Photo -->
+            <div class="rounded-xl bg-white border border-mist p-3 space-y-2 shadow-sm">
+              <div class="flex items-center justify-between text-[11px] text-slate-500 px-1">
+                <span class="font-bold text-teal-950">1. Official Catalog</span>
+                <span class="font-mono text-[10px] text-teal font-bold">Master SKU Record</span>
+              </div>
+              <div class="aspect-video w-full rounded-lg overflow-hidden bg-slate-100 border border-mist">
+                <img id="detail-img-catalog" src="" class="w-full h-full object-cover">
+              </div>
+              <p id="detail-catalog-caption" class="text-[11px] text-slate-500 font-mono truncate px-1">SKU: ELEC-TV-55-4K</p>
+            </div>
+
+            <!-- 2. Courier Delivery Photo -->
+            <div class="rounded-xl bg-white border border-mist p-3 space-y-2 shadow-sm">
+              <div class="flex items-center justify-between text-[11px] text-slate-500 px-1">
+                <span class="font-bold text-teal-950">2. Courier Delivery (POD)</span>
+                <span id="detail-delivery-badge" class="font-mono text-[10px] text-sage font-bold">OTP Verified</span>
+              </div>
+              <div class="aspect-video w-full rounded-lg overflow-hidden bg-slate-100 border border-mist">
+                <img id="detail-img-delivery" src="" class="w-full h-full object-cover">
+              </div>
+              <p id="detail-delivery-caption" class="text-[11px] text-slate-500 font-mono truncate px-1">Delhivery • Doorstep Seal Intact</p>
+            </div>
+
+            <!-- 3. Customer Uploaded Defect Photo -->
+            <div class="rounded-xl bg-white border border-mist p-3 space-y-2 shadow-sm">
+              <div class="flex items-center justify-between text-[11px] text-slate-500 px-1">
+                <span class="font-bold text-teal-950">3. Customer Claim Photo</span>
+                <span id="detail-defect-forensic-tag" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 border border-rose-300 font-bold">Defect Inspected</span>
+              </div>
+              <div class="aspect-video w-full rounded-lg overflow-hidden bg-slate-100 border border-mist relative">
+                <img id="detail-img-defect" src="" class="w-full h-full object-cover">
+                <div id="detail-tamper-watermark" class="absolute inset-0 bg-rose-900/40 border-2 border-rose-500 flex items-center justify-center pointer-events-none hidden">
+                  <span class="px-2 py-1 rounded bg-rose-600 text-white font-mono text-[10px] font-bold uppercase shadow">Duplicate Hash Detected</span>
+                </div>
+              </div>
+              <p id="detail-defect-caption" class="text-[11px] text-slate-500 font-mono truncate px-1">Uploaded 2026-11-20 16:40</p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SECTION 2: FORENSICS BADGES & WEIGHT CHECK STRIP -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          
+          <!-- EXIF Badge -->
+          <div class="p-3 rounded-xl bg-white border border-mist space-y-1 shadow-sm">
+            <span class="text-[10px] text-slate-500 uppercase font-mono font-bold">EXIF Metadata</span>
+            <div id="badge-exif-status" class="flex items-center space-x-1.5 text-xs font-bold text-teal-950">
+              <i data-lucide="check-circle" class="w-4 h-4 text-sage"></i>
+              <span>Camera Verified</span>
+            </div>
+            <p id="text-exif-sub" class="text-[10px] text-slate-500 truncate">Samsung Galaxy S23 RAW</p>
+          </div>
+
+          <!-- Duplicate / Reuse Check -->
+          <div class="p-3 rounded-xl bg-white border border-mist space-y-1 shadow-sm">
+            <span class="text-[10px] text-slate-500 uppercase font-mono font-bold">Perceptual Hash Match</span>
+            <div id="badge-reuse-status" class="flex items-center space-x-1.5 text-xs font-bold text-teal-950">
+              <i data-lucide="shield-check" class="w-4 h-4 text-sage"></i>
+              <span>Unique Hash</span>
+            </div>
+            <p id="text-reuse-sub" class="text-[10px] text-slate-500 truncate">No duplicate match</p>
+          </div>
+
+          <!-- Dispatch vs Return Weight Delta -->
+          <div class="p-3 rounded-xl bg-white border border-mist space-y-1 shadow-sm">
+            <span class="text-[10px] text-slate-500 uppercase font-mono font-bold">Weight Discrepancy</span>
+            <div id="badge-weight-status" class="flex items-center space-x-1.5 text-xs font-bold text-teal-950">
+              <i data-lucide="scale" class="w-4 h-4 text-sage"></i>
+              <span>Weight Matched</span>
+            </div>
+            <p id="text-weight-sub" class="text-[10px] text-slate-500 truncate">Dispatch 14200g vs Hub</p>
+          </div>
+
+          <!-- Product SKU Visual Match -->
+          <div class="p-3 rounded-xl bg-white border border-mist space-y-1 shadow-sm">
+            <span class="text-[10px] text-slate-500 uppercase font-mono font-bold">Catalog Match Score</span>
+            <div id="badge-match-status" class="flex items-center space-x-1.5 text-xs font-bold text-teal-950">
+              <i data-lucide="check-circle" class="w-4 h-4 text-sage"></i>
+              <span>91% Consistency</span>
+            </div>
+            <p class="text-[10px] text-slate-500 truncate">SKU Form & Panel Match</p>
+          </div>
+
+        </div>
+
+        <!-- SECTION 3: CUSTOMER & NETWORK GRAPH INTELLIGENCE -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+          <!-- Customer Profile & Behavioral Norms -->
+          <div class="p-4 rounded-xl bg-white border border-mist space-y-2 shadow-sm">
+            <h4 class="text-xs font-mono uppercase tracking-wider text-teal-950 font-bold flex items-center space-x-1.5">
+              <i data-lucide="user-check" class="w-3.5 h-3.5 text-teal"></i>
+              <span>Customer Behavioral Profile</span>
+            </h4>
+            <div class="space-y-1 text-xs">
+              <div class="flex justify-between py-1 border-b border-slate-100">
+                <span class="text-slate-500">Customer Name:</span>
+                <span id="detail-customer-name" class="font-bold text-teal-950">Vikram Malhotra</span>
+              </div>
+              <div class="flex justify-between py-1 border-b border-slate-100">
+                <span class="text-slate-500">Lifetime Value (LTV):</span>
+                <span id="detail-customer-ltv" class="font-mono text-teal font-bold">₹98,990.00</span>
+              </div>
+              <div class="flex justify-between py-1 border-b border-slate-100">
+                <span class="text-slate-500">Return Rate vs Category:</span>
+                <span id="detail-customer-return-rate" class="font-mono text-amber-700 font-bold">80.0% (Category Norm: 4.0%)</span>
+              </div>
+              <div class="flex justify-between py-1">
+                <span class="text-slate-500">Delivery Address:</span>
+                <span id="detail-customer-address" class="text-slate-700 text-right truncate max-w-[240px]">Sector 62, Noida (201301)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Network Graph & Ring Links -->
+          <div class="p-4 rounded-xl bg-white border border-mist space-y-2 shadow-sm">
+            <h4 class="text-xs font-mono uppercase tracking-wider text-teal-950 font-bold flex items-center space-x-1.5">
+              <i data-lucide="share-2" class="w-3.5 h-3.5 text-teal"></i>
+              <span>Network Ring & Cluster Graph</span>
+            </h4>
+            <div id="detail-network-box" class="p-3 rounded-lg bg-slate-50 border border-mist space-y-1.5 text-xs">
+              <div class="flex items-center space-x-1.5 text-teal-950 font-bold">
+                <i data-lucide="shield-check" class="w-4 h-4 text-sage"></i>
+                <span id="detail-ring-title">Clean Account Node</span>
+              </div>
+              <p id="detail-ring-desc" class="text-[11px] text-slate-600 leading-relaxed">
+                Zero shared accounts or suspicious clustering detected.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- SECTION 4: AI REASONING PANEL (SUPPORTING / CONTRADICTING / MISSING EVIDENCE) -->
+        <div class="p-5 rounded-xl bg-white border border-mist space-y-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-mono uppercase tracking-wider text-teal-950 font-extrabold flex items-center space-x-1.5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sage"></i>
+              <span>AI Evidence Synthesis & Case Reasoning</span>
+            </h4>
+            <span class="text-[10px] font-mono font-bold text-teal bg-mist-100 px-2 py-0.5 rounded border border-mist">Auditable Facts</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            
+            <!-- Supporting Evidence -->
+            <div class="space-y-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center space-x-1.5 text-sage font-extrabold">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>Supporting Evidence</span>
+              </div>
+              <ul id="detail-supporting-list" class="space-y-1.5 text-slate-700">
+                <!-- Dynamically populated -->
+              </ul>
+            </div>
+
+            <!-- Contradicting Evidence -->
+            <div class="space-y-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center space-x-1.5 text-rose-600 font-extrabold">
+                <i data-lucide="x-circle" class="w-4 h-4"></i>
+                <span>Contradicting Evidence</span>
+              </div>
+              <ul id="detail-contradicting-list" class="space-y-1.5 text-slate-700">
+                <!-- Dynamically populated -->
+              </ul>
+            </div>
+
+            <!-- Missing Evidence -->
+            <div class="space-y-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center space-x-1.5 text-amber-600 font-extrabold">
+                <i data-lucide="help-circle" class="w-4 h-4"></i>
+                <span>Missing Evidence</span>
+              </div>
+              <ul id="detail-missing-list" class="space-y-1.5 text-slate-700">
+                <!-- Dynamically populated -->
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SECTION 5: ECONOMIC DECISION LAYER (HYBRID DARK CONTAINER) -->
+        <div class="p-5 rounded-xl dark-panel space-y-3 shadow-md">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-mono uppercase tracking-wider text-mist-100 font-extrabold flex items-center space-x-1.5">
+              <i data-lucide="calculator" class="w-3.5 h-3.5 text-sage"></i>
+              <span>Economic Decision Optimizer</span>
+            </h4>
+            <span id="detail-cost-verdict" class="text-xs font-bold text-sage font-mono">Manual Review Required for High Value</span>
+          </div>
+
+          <!-- Formula Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            
+            <div class="p-3 rounded-lg bg-teal-950/70 border border-teal-800 space-y-1 text-xs">
+              <div class="flex justify-between items-center">
+                <span class="text-mist-200 font-mono text-[11px]">Cost(Approve) = Refund × P(Fraud) + Shipping</span>
+                <span id="detail-cost-approve-val" class="font-bold text-amber-300 font-mono text-sm">₹13,017.00</span>
+              </div>
+              <p class="text-[10px] text-mist-300 font-mono">
+                = (₹44,990 × 0.28) + ₹420 return logistics
+              </p>
+            </div>
+
+            <div class="p-3 rounded-lg bg-teal-950/70 border border-teal-800 space-y-1 text-xs">
+              <div class="flex justify-between items-center">
+                <span class="text-mist-200 font-mono text-[11px]">Cost(Investigate) = ReviewCost + ChurnRisk × P(Honest)</span>
+                <span id="detail-cost-investigate-val" class="font-bold text-sage font-mono text-sm">₹5,813.00</span>
+              </div>
+              <p class="text-[10px] text-mist-300 font-mono">
+                = ₹140 review overhead + ₹5,673 customer churn factor
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SECTION 6: EDITABLE CUSTOMER-SAFE MESSAGE -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-teal-950">Customer-Safe Notification Message (Sent to User)</label>
+            <span class="text-[10px] text-slate-500">Auto-generated with compliance & courteous phrasing</span>
+          </div>
+          <textarea id="detail-customer-msg" rows="2" class="w-full bg-white border border-mist-400 rounded-xl p-3 text-xs text-teal-950 focus:outline-none focus:border-teal"></textarea>
+        </div>
+
+        <!-- SECTION 7: 1-CLICK ACTION BAR -->
+        <div class="pt-3 border-t border-mist space-y-2 shrink-0">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500 uppercase font-mono">1-Click Resolution Actions:</span>
+            <span id="detail-recommended-pill" class="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded bg-mist-100 text-teal-850 border border-mist">
+              AI Recommends: MANUAL REVIEW
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            
+            <button onclick="takeAdminAction('approve_full')" class="py-2.5 px-3 rounded-xl bg-sage hover:bg-sage-600 text-white font-bold text-xs flex items-center justify-center space-x-1.5 shadow-sm transition">
+              <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+              <span>Approve Refund</span>
+            </button>
+
+            <button onclick="takeAdminAction('approve_partial')" class="py-2.5 px-3 rounded-xl bg-teal hover:bg-teal-800 text-white font-bold text-xs flex items-center justify-center space-x-1.5 transition">
+              <i data-lucide="gift" class="w-3.5 h-3.5"></i>
+              <span>Keep Item Refund</span>
+            </button>
+
+            <button onclick="takeAdminAction('offer_exchange')" class="py-2.5 px-3 rounded-xl bg-teal-800 hover:bg-teal-900 text-white font-bold text-xs flex items-center justify-center space-x-1.5 transition">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Offer Exchange</span>
+            </button>
+
+            <button onclick="takeAdminAction('request_proof')" class="py-2.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs flex items-center justify-center space-x-1.5 transition">
+              <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+              <span>Request Proof</span>
+            </button>
+
+            <button onclick="takeAdminAction('reject')" class="py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs flex items-center justify-center space-x-1.5 transition">
+              <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
+              <span>Reject Claim</span>
+            </button>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL 4: CREATE DEMO ORDER -->
+  <!-- ============================================================== -->
+  <div id="modal-create-order" class="fixed inset-0 z-50 hidden bg-teal-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full border border-mist shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-teal-950 flex items-center space-x-2">
+          <i data-lucide="package-plus" class="w-4 h-4 text-teal"></i>
+          <span>Create Demo Purchased Order</span>
+        </h3>
+        <button onclick="closeCreateOrderModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-slate-600 font-bold mb-1">Select Customer Persona:</label>
+          <select id="modal-order-user" class="w-full bg-slate-50 border border-mist-400 text-teal-950 rounded-xl p-2.5 font-medium">
+            <!-- Dynamically populated -->
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-slate-600 font-bold mb-1">Select Product:</label>
+          <select id="modal-order-product" class="w-full bg-slate-50 border border-mist-400 text-teal-950 rounded-xl p-2.5 font-medium">
+            <!-- Dynamically populated -->
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-slate-600 font-bold mb-1">Logistics Courier:</label>
+          <select id="modal-order-courier" class="w-full bg-slate-50 border border-mist-400 text-teal-950 rounded-xl p-2.5 font-medium">
+            <option value="Delhivery Fast">Delhivery Fast</option>
+            <option value="BlueDart Express">BlueDart Express</option>
+            <option value="Shadowfax">Shadowfax</option>
+            <option value="XpressBees">XpressBees</option>
+          </select>
+        </div>
+
+        <button onclick="submitCreateDemoOrder()" class="w-full py-2.5 rounded-xl bg-teal hover:bg-teal-800 text-white font-bold transition flex items-center justify-center space-x-2 shadow-sm">
+          <i data-lucide="check" class="w-4 h-4 text-sage"></i>
+          <span>Generate Order Record</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION JAVASCRIPT -->
+  <script src="/static/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
